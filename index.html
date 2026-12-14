@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지속가능물류 교육 효과에 관한 설문조사 (사후)</title>
+<meta name="description" content="지속가능물류 교육 효과에 관한 설문조사 · 사후 설문지 (학기 말)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2761; --navy2:#2A3670; --ice:#CADCFC; --ink:#14181F;
+  --gray:#6B7484; --line:#E2E6EC; --alt:#F4F6F9; --bg:#FBFCFD;
+  --hl:#C2410C; --ok:#0F766E;
+  --maxw:880px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.65;
+  font-size:15px; -webkit-text-size-adjust:100%;
+  word-break:keep-all;          /* 한글 어절 단위로 줄바꿈 */
+  overflow-wrap:break-word;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px 130px}
+
+/* ── 상단 진행바 ── */
+#topbar{position:sticky;top:0;z-index:50;background:rgba(251,252,253,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+#topbar .inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px}
+.pbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar>div{height:100%;background:var(--navy);width:0;transition:width .35s ease}
+.pmeta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;
+  font-size:12px;color:var(--gray)}
+.pmeta b{color:var(--navy);font-weight:700}
+
+#localwarn{background:#FEF3E2;color:#7A4A12;font-size:13px;padding:10px 16px;text-align:center;border-bottom:1px solid #F0D9B5}
+
+/* ── 카드 ── */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+.card.tight{padding:16px}
+h1{font-size:25px;line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:19px;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 10px}
+.sub{color:var(--gray);font-size:13.5px}
+.lead{font-size:14.5px;color:#3C4453}
+
+/* ── 표지 ── */
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:30px 24px;margin:16px 0}
+.hero .org{font-size:12.5px;color:#8FA8D9;margin-bottom:14px}
+.hero h1{color:#fff;font-size:26px;line-height:1.35}
+@media(max-width:560px){ .hero h1{font-size:21px} }
+.hero .tag{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:99px;
+  background:rgba(202,220,252,.16);color:var(--ice);font-size:12.5px;font-weight:500}
+.notice{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  font-size:13.5px;color:#3C4453}
+.notice b{color:var(--ink)}
+
+/* ── 파트 머리 ── */
+.parthead{display:flex;gap:14px;align-items:center;margin:20px 0 4px}
+.parthead .pk{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.parthead .pt{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.parthead .ps{font-size:12.5px;color:var(--gray)}
+
+/* ── 척도 안내 ── */
+.scaleguide{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 0}
+.scaleguide>div{border:1px solid var(--line);border-radius:9px;padding:9px 4px;text-align:center;background:#fff}
+.scaleguide .n{font-size:17px;font-weight:700;color:var(--navy)}
+.scaleguide .l{font-size:11.5px;color:var(--gray);margin-top:2px;line-height:1.35}
+
+/* ── 동의 ── */
+.consent{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.consent .ch{background:#EEF2F4;padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.consent .co{display:grid;grid-template-columns:1fr 1fr}
+.consent label{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;
+  font-size:14.5px;font-weight:500;cursor:pointer;background:#fff;border-top:1px solid var(--line)}
+.consent label+label{border-left:1px solid var(--line)}
+.consent input{accent-color:var(--navy);width:17px;height:17px;margin:0}
+.consent label:has(input:checked){background:var(--ice);font-weight:700;color:var(--navy)}
+
+/* ── 식별코드 ── */
+.codebox{margin:16px 0 4px}
+.codebox .fl{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
+.codecells{display:flex;gap:8px;max-width:420px}
+.codecells input{flex:1 1 0;min-width:0;height:58px;text-align:center;font-family:inherit;font-size:24px;font-weight:700;
+  color:var(--navy);border:1px solid var(--line);border-radius:10px;background:#fff;padding:0}
+.codecells input:focus{outline:2px solid var(--ice);border-color:var(--navy)}
+.codecells .gap{flex:0 0 6px}
+.codecells input.d{background:#F6F8FB}
+.codeleg{display:flex;gap:8px;max-width:420px;margin-top:6px;font-size:11.5px;color:var(--gray)}
+.codeleg span:first-child{flex:4 1 0;text-align:center;border-top:2px solid var(--ice);padding-top:4px}
+.codeleg span:last-child{flex:2 1 0;text-align:center;border-top:2px solid #D9D2F2;padding-top:4px;margin-left:6px}
+.example{margin-top:14px;font-size:13px;color:#3C4453;background:var(--alt);border-radius:10px;padding:12px 14px}
+.example b{color:var(--navy)}
+.hint{font-size:12.5px;color:#C0392B;margin-top:8px;display:none}
+.hint.show{display:block}
+
+/* ── 리커트 문항 ── */
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#fff;
+  transition:border-color .2s,background .2s,box-shadow .2s;scroll-margin-top:90px}
+.q.done{border-color:#C9D3E6;background:#FCFDFE}
+.q.miss{border-color:#E8B48A;background:#FFFCF9}
+.q .qt{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.q .qn{flex:0 0 auto;font-size:12px;font-weight:700;color:#fff;background:var(--navy);
+  border-radius:7px;padding:3px 8px;line-height:1.4;margin-top:1px}
+.q.done .qn{background:var(--ok)}
+.q .tx{font-size:15px;font-weight:500;line-height:1.55}
+.lk{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.lk input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.lk label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:56px;padding:6px 2px;cursor:pointer;background:#fff;border-left:1px solid var(--line);
+  user-select:none;text-align:center;transition:background .12s}
+.lk label:first-of-type{border-left:0}
+.lk label .n{font-size:16px;font-weight:700;color:#4A5262;line-height:1.1}
+.lk label .l{font-size:12.5px;color:var(--gray);line-height:1.3}
+.lk label:hover{background:#EEF3FC}
+.lk input:checked+label{background:var(--navy)}
+.lk input:checked+label .n,.lk input:checked+label .l{color:#fff;font-weight:700}
+.lk input:focus-visible+label{outline:2px solid var(--navy);outline-offset:-3px}
+@media(max-width:560px){
+  .q{padding:13px}
+  .q .tx{font-size:14.5px}
+  .lk label{min-height:54px}
+  .lk label .l{font-size:11px}
+}
+
+/* ── 지식 확인 (객관식) ── */
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;cursor:pointer;background:#fff;font-size:14.5px;line-height:1.5;transition:background .12s}
+.opts label .on{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid #C9CFD9;
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--gray);margin-top:-1px}
+.opts label:hover{background:#F3F6FB}
+.opts label.dk{color:var(--gray)}
+.opts input:checked+label{border-color:var(--navy);background:var(--ice);font-weight:700;color:var(--navy)}
+.opts input:checked+label .on{background:var(--navy);border-color:var(--navy);color:#fff}
+.opts input:focus-visible+label{outline:2px solid var(--navy);outline-offset:1px}
+
+/* ── 개방형 ── */
+textarea{width:100%;min-height:120px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:14.5px;line-height:1.6;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--ice);border-color:var(--navy)}
+.cnt{text-align:right;font-size:11.5px;color:var(--gray);margin-top:4px}
+
+/* ── 검토 ── */
+.rv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.rv button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 13px;
+  font-size:13.5px;font-weight:500;border-radius:10px}
+.rv button b{font-size:12px;border-radius:99px;padding:2px 8px;background:#E0F2F1;color:var(--ok)}
+.rv button.no b{background:#FEF3E2;color:#B45309}
+
+/* ── 버튼 ── */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav .inner{max-width:var(--maxw);margin:0 auto;display:flex;gap:10px;align-items:center}
+button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:11px;border:1px solid var(--line);
+  padding:13px 20px;background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff;flex:1}
+button.pri:hover:not(:disabled){background:var(--navy2)}
+button.gh{flex:0 0 auto}
+.navhint{font-size:12px;color:var(--gray);text-align:center;margin-top:7px;max-width:var(--maxw);margin-left:auto;margin-right:auto}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:80;
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.resetbtn{display:inline-block;margin-top:4px;padding:11px 18px;border:1px solid #E3C9C4;
+  border-radius:9px;background:#fff;font-size:14px;font-weight:600;color:#A0392B;cursor:pointer}
+.resetbtn:hover{background:#FDF6F5}
+.donemark{width:56px;height:56px;border-radius:50%;background:#E0F2F1;color:var(--ok);display:flex;
+  align-items:center;justify-content:center;font-size:28px;font-weight:700;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<div id="localwarn" class="hidden">이 페이지를 파일로 직접 열었습니다. 응답 전송이 차단되므로 실제 조사에는 웹 주소(https)로 접속해 주십시오.</div>
+<div id="topbar"><div class="inner">
+  <div class="pbar"><div id="pfill"></div></div>
+  <div class="pmeta">
+    <span id="pstep">시작</span>
+    <span id="pcount">응답 <b id="pdone">0</b> / <span id="ptotal">0</span></span>
+  </div>
+</div></div>
+
+<div class="wrap" id="app"></div>
+
+<div class="nav"><div class="inner" id="navbar"></div>
+  <div class="navhint" id="navhint"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════ 설정 ═══════════════ */
+// Google Apps Script 웹앱 URL — 배포 후 아래 값을 교체하세요.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyVvoiDorLock94lI7IMWfd7Yf6IzisbuZlKRqoobBntg3MRKzhdnUNY2GtrBLrnhMpLw/exec";
+const WAVE = "사후";                         // 사전 설문에 다시 쓸 때는 "사전"으로
+const LSKEY = "sl_survey_post_v1";
+
+/* ═══════════════ 문항 ═══════════════ */
+const LIKERT = ["전혀 그렇지 않다","그렇지 않다","보통이다","그렇다","매우 그렇다"];
+const NUM = ["①","②","③","④","⑤"];
+
+const PARTS = [
+ {k:"B", type:"likert", title:"지속가능성·ESG 개념 이해", note:"자기평가", items:[
+  "나는 '지속가능성(지속가능발전)'의 개념을 다른 사람에게 설명할 수 있다.",
+  "나는 ESG가 무엇의 약자이며, 각 요소(환경·사회·지배구조)가 의미하는 바를 설명할 수 있다.",
+  "나는 ESG가 기업 경영에서 중요해진 배경(투자, 규제, 소비자 인식 등)을 설명할 수 있다.",
+  "나는 ESG 평가·진단이 어떤 체계와 지표로 이루어지는지 알고 있다.",
+  "나는 K-ESG 가이드라인 등 국내 ESG 관련 제도·지침을 알고 있다.",
+  "나는 기업의 지속가능경영보고서를 읽고 핵심 내용을 파악할 수 있다.",
+  "나는 ESG 성과가 기업의 재무성과·신용평가와 어떻게 연결되는지 설명할 수 있다.",
+  "나는 ESG 관련 국내외 규제·공시(정보공개) 동향을 알고 있다."
+ ]},
+ {k:"C", type:"likert", title:"환경 인식 및 태도", items:[
+  "기후변화는 인류가 직면한 심각한 문제라고 생각한다.",
+  "물류(수송·보관·포장 등) 활동이 환경에 미치는 영향은 크다고 생각한다.",
+  "환경 보호를 위해서라면 제품·서비스 가격이 다소 상승하는 것을 감수할 수 있다.",
+  "기업은 이윤 추구와 함께 환경적·사회적 책임을 다해야 한다고 생각한다.",
+  "나는 나의 소비·생활 습관이 환경에 미치는 영향을 평소에 의식한다.",
+  "정부·기업이 선언한 탄소중립 목표는 노력하면 달성 가능하다고 생각한다.",
+  "환경 문제 해결을 위해서는 제도·기술뿐 아니라 개인의 실천도 중요하다고 생각한다."
+ ]},
+ {k:"D", type:"likert", title:"지속가능물류 지식", note:"자기평가", items:[
+  "나는 '지속가능물류'의 개념을 환경·사회·경제 세 측면에서 설명할 수 있다.",
+  "나는 녹색물류(Green Logistics)의 개념과 일반 물류와의 차이를 설명할 수 있다.",
+  "나는 물류(수송) 부문 온실가스 배출의 특징과 규모를 설명할 수 있다.",
+  "나는 온실가스 배출량 산정 방법(배출계수, Scope 1·2·3 구분 등)을 알고 있다.",
+  "나는 수배송 효율화 방안(공동수배송, 경로 최적화, 적재율 개선 등)이 환경에 기여하는 원리를 설명할 수 있다.",
+  "나는 친환경 물류시설(물류센터)의 요건과 사례를 알고 있다.",
+  "나는 역물류(Reverse Logistics)의 개념과 중요성을 설명할 수 있다.",
+  "나는 물류산업의 인권경영 이슈(택배기사 근로환경 등)를 설명할 수 있다.",
+  "나는 물류기업의 안전관리·소비자보호·준법경영이 왜 중요한지 설명할 수 있다.",
+  "나는 물류기업이 ESG 전략을 수립하고 실행하는 과정을 개략적으로 설명할 수 있다."
+ ]},
+ {k:"E", type:"likert", title:"행동의도 및 진로 인식", items:[
+  "나는 배송 서비스 이용 시 친환경 옵션(포장 최소화, 묶음배송, 느린 배송 등)을 선택할 의향이 있다.",
+  "다소 비싸더라도 친환경적으로 운영되는 기업의 제품·서비스를 이용할 의향이 있다.",
+  "나는 취업(진로 선택) 시 기업의 ESG 경영 수준을 고려할 것이다.",
+  "나는 지속가능물류·ESG 관련 분야로 진로를 탐색해 볼 의향이 있다.",
+  "나는 지속가능물류 관련 지식을 앞으로 스스로 더 학습하고 싶다.",
+  "나는 물류산업이 기후변화 등 지속가능성 문제 해결에 기여할 수 있다고 믿는다."
+ ]},
+ {k:"F", type:"choice", title:"지식 확인 문항",
+  guide:"아래 문항은 성적과 전혀 무관합니다. 현재 알고 있는 대로 답하시고, 모르는 경우 부담 없이 '모르겠다'를 선택해 주십시오.",
+  items:[
+  {q:"ESG에서 'G'가 의미하는 것은 무엇입니까?",
+   o:["Growth(성장)","Governance(지배구조)","Green(친환경)","Globalization(세계화)"]},
+  {q:"\"미래 세대가 그들의 필요를 충족시킬 능력을 저해하지 않으면서 현재 세대의 필요를 충족시키는 발전\"을 가리키는 개념은 무엇입니까?",
+   o:["경제개발","녹색성장","지속가능발전","공정무역"]},
+  {q:"기업이 소유하거나 직접 통제하는 배출원(예: 자사 화물차의 연료 연소)에서 발생하는 온실가스 배출은 무엇으로 분류됩니까?",
+   o:["Scope 1","Scope 2","Scope 3","Scope 4"]},
+  {q:"다음 중 Scope 3(기타 간접배출)에 해당하는 것은 무엇입니까?",
+   o:["자사 보일러의 연료 연소","자사가 구매하여 사용한 전력","협력업체(외주)의 운송 과정에서 발생한 배출","자사 차량의 연료 연소"]},
+  {q:"역물류(Reverse Logistics)의 예로 가장 적절한 것은 무엇입니까?",
+   o:["신제품의 출고 배송","반품 상품의 회수와 재활용","물류창고의 자동화 설비 도입","항공 특송 서비스"]},
+  {q:"'탄소중립(Net-Zero)'의 의미로 가장 적절한 것은 무엇입니까?",
+   o:["탄소를 전혀 배출하지 않는 것","배출한 만큼 흡수·상쇄하여 순배출량을 0으로 만드는 것","석탄 사용을 절반으로 줄이는 것","탄소배출권을 모두 판매하는 것"]},
+  {q:"ESG라는 용어가 처음 공식적으로 사용된 것으로 알려진 문서는 무엇입니까?",
+   o:["로마클럽 '성장의 한계'(1972)","교토의정서(1997)","UN Global Compact 'Who Cares Wins'(2004)","파리협정(2015)"]},
+  {q:"K-ESG 가이드라인을 발표한 주체는 누구입니까?",
+   o:["UN","산업통상자원부 등 정부 관계부처","한국은행","세계무역기구(WTO)"]},
+  {q:"다음 중 공동수배송의 기대 효과가 아닌 것은 무엇입니까?",
+   o:["차량 운행 대수 감소","공차율(빈 차 운행) 감소","물류비 절감","대기오염물질 배출 증가"]},
+  {q:"국내 도로 부문 온실가스 배출에서 화물차에 대한 설명으로 가장 적절한 것은 무엇입니까?",
+   o:["등록 대수 비중이 높아 배출 비중도 높다","등록 대수 비중은 낮지만 배출 비중은 그보다 훨씬 높다","등록 대수와 배출 비중 모두 낮다","화물차는 온실가스를 배출하지 않는다"]}
+ ]},
+ {k:"G", type:"likert", title:"강의 및 자기 평가", items:[
+  "이 강의는 전반적으로 만족스러웠다.",
+  "이 강의를 통해 ESG·지속가능물류에 대한 나의 이해 수준이 향상되었다.",
+  "강의 내용의 난이도는 적절하였다.",
+  "강의 자료(교안, 참고자료, 동영상 등)는 학습에 도움이 되었다.",
+  "과제(지속가능경영보고서 검토, 배출량 산정, 에세이 등)는 학습에 도움이 되었다.",
+  "기업 사례·특강 등 실무 관련 내용은 이해에 도움이 되었다.",
+  "강의는 이론과 실무(사례)의 균형이 적절하였다.",
+  "강의에서 배운 내용을 향후 진로·실무에 활용할 수 있을 것이다.",
+  "강의 분량과 진도는 적절하였다.",
+  "나는 이 과목을 다른 학생에게 추천하고 싶다."
+ ]},
+ {k:"H", type:"open", title:"개방형 문항", items:[
+  "이번 학기 강의에서 가장 유익했던 주제나 활동은 무엇이었습니까? 그 이유도 함께 적어 주십시오.",
+  "강의에서 보완·개선되었으면 하는 점(내용, 난이도, 과제, 수업 방식 등)을 자유롭게 적어 주십시오.",
+  "향후 이 과목에 추가되었으면 하는 주제나 활동이 있다면 적어 주십시오."
+ ]}
+];
+
+/* 단계 — 0 안내·동의, 1 식별코드, 2~8 Part B~H, 9 검토 */
+const STEPS = ["안내 및 동의","식별코드"].concat(PARTS.map(p=>"Part "+p.k+" · "+p.title)).concat(["응답 확인"]);
+const P0 = 2, REVIEW = STEPS.length-1;
+const REQ_IDS = [];
+PARTS.forEach(p=>{ if(p.type!=="open") p.items.forEach((_,i)=>REQ_IDS.push(p.k+(i+1))); });
+const TOTAL = REQ_IDS.length;
+
+/* ═══════════════ 상태 ═══════════════ */
+function newState(){
+  return { sid: Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+    startedAt:new Date().toISOString(), step:0, agree:null, code:"", ans:{}, sent:false };
+}
+let state=newState();
+function save(){ try{ localStorage.setItem(LSKEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{
+    const r=localStorage.getItem(LSKEY); if(!r) return false;
+    const s=JSON.parse(r); if(!s || !s.sid || s.sent) return false;
+    state=Object.assign(newState(), s); return state.step>0 || Object.keys(state.ans).length>0;
+  }catch(e){ return false; }
+}
+
+/* ═══════════════ 도우미 ═══════════════ */
+const $=q=>document.querySelector(q);
+function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+let toastT=null;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2400); }
+function answeredCount(){ return REQ_IDS.filter(id=>state.ans[id]!=null).length; }
+function codeOK(c){
+  if(!/^\d{6}$/.test(c)) return false;
+  const d=+c.slice(4); return d>=1 && d<=31;
+}
+
+/* ═══════════════ 화면 ═══════════════ */
+function viewIntro(){
+  const f=document.createDocumentFragment();
+  const hero=el("div","hero");
+  hero.innerHTML=
+    "<div class='org'>사후 설문지 (학기 말)</div>"+
+    "<h1>지속가능물류 교육 효과에 관한 설문조사</h1>"+
+    "<div class='tag'>소요 시간 약 10~15분</div>";
+  f.appendChild(hero);
+
+  const c=el("div","card");
+  c.innerHTML=
+    "<p class='lead'>본 설문은 학기 초에 실시한 사전 설문과 동일한 문항(Part B~F)과 강의 평가 문항(Part G)으로 구성되어 있습니다. "+
+    "응답 내용은 성적과 전혀 무관하며, 익명으로 처리되어 교육과정 개선과 학술연구 목적으로만 사용됩니다. 소요 시간은 약 10~15분입니다.</p>"+
+    "<div class='notice'>작성 중인 응답은 이 기기에 임시 저장되므로, 중간에 창을 닫아도 같은 기기·브라우저에서 이어서 응답할 수 있습니다.</div>";
+  const cs=el("div","consent");
+  cs.innerHTML="<div class='ch'>위 내용을 확인하였으며, 본 설문 참여에 동의합니다.</div>";
+  const co=el("div","co");
+  [["yes","동의함"],["no","동의하지 않음"]].forEach(([v,t])=>{
+    const lb=el("label"); const r=el("input"); r.type="radio"; r.name="agree"; r.value=v;
+    r.checked = state.agree===v;
+    r.onchange=()=>{ state.agree=v; save(); renderNav(); };
+    lb.appendChild(r); lb.appendChild(document.createTextNode(t)); co.appendChild(lb);
+  });
+  cs.appendChild(co); c.appendChild(cs);
+  f.appendChild(c);
+
+  if(state.step>0 || Object.keys(state.ans).length>0 || state.code){
+    const c2=el("div","card tight");
+    c2.appendChild(el("p","sub","이 기기에 작성 중인 응답이 저장되어 있습니다."));
+    const rs=el("button","resetbtn","처음부터 다시 시작");
+    rs.onclick=()=>{ if(!confirm("저장된 응답을 모두 지우고 처음부터 다시 시작합니다. 계속하시겠습니까?")) return;
+      try{ localStorage.removeItem(LSKEY); }catch(e){} state=newState(); render(); };
+    c2.appendChild(rs); f.appendChild(c2);
+  }
+  return f;
+}
+
+function viewCode(){
+  const f=document.createDocumentFragment();
+  const c=el("div","card");
+  c.innerHTML=
+    "<h2>개인 식별코드 (사전–사후 설문 연결용)</h2>"+
+    "<p class='lead'>본 연구에서는 이름·학번을 수집하지 않습니다. 대신 사전 설문과 사후 설문의 응답을 서로 연결하기 위해 아래의 6자리 식별코드를 사용합니다. "+
+    "사전·사후 설문에서 반드시 동일한 코드를 기입해 주십시오.</p>"+
+    "<div class='notice'><b>식별코드 = 본인 휴대전화 번호의 마지막 4자리 + 본인 생일의 '일(日)' 2자리</b></div>"+
+    "<div class='example'>예시) 휴대전화가 010-1234-5678이고 생일이 3월 7일인 경우 → 5678 + 07 → <b>「567807」</b></div>";
+
+  const box=el("div","codebox");
+  box.appendChild(el("span","fl","나의 식별코드"));
+  const cells=el("div","codecells");
+  const ins=[];
+  for(let i=0;i<6;i++){
+    if(i===4) cells.appendChild(el("span","gap"));
+    const x=el("input", i>=4?"d":null);
+    x.type="text"; x.inputMode="numeric"; x.autocomplete="off"; x.maxLength=1;
+    x.setAttribute("aria-label",(i+1)+"번째 자리");
+    x.value=state.code[i]||"";
+    ins.push(x); cells.appendChild(x);
+  }
+  const sync=()=>{ state.code=ins.map(x=>x.value).join(""); save(); renderNav(); renderProgress();
+    $("#codehint").classList.toggle("show", state.code.length===6 && !codeOK(state.code)); };
+  ins.forEach((x,i)=>{
+    x.addEventListener("input",()=>{
+      const d=x.value.replace(/\D/g,"");
+      if(d.length>1){ // 여러 자리를 붙여넣은 경우
+        d.split("").slice(0,6-i).forEach((ch,k)=>{ ins[i+k].value=ch; });
+        ins[Math.min(5,i+d.length)].focus();
+      } else { x.value=d; if(d && i<5) ins[i+1].focus(); }
+      sync();
+    });
+    x.addEventListener("keydown",e=>{
+      if(e.key==="Backspace" && !x.value && i>0){ ins[i-1].focus(); ins[i-1].value=""; sync(); e.preventDefault(); }
+      if(e.key==="ArrowLeft" && i>0) ins[i-1].focus();
+      if(e.key==="ArrowRight" && i<5) ins[i+1].focus();
+    });
+    x.addEventListener("focus",()=>x.select());
+  });
+  box.appendChild(cells);
+  box.appendChild(el("div","codeleg","<span>휴대전화 마지막 4자리</span><span>생일 '일' 2자리</span>"));
+  box.appendChild(el("div","hint","생일의 '일'은 01~31 사이여야 합니다. 생일이 한 자리 수이면 앞에 0을 붙여 주십시오."));
+  box.lastChild.id="codehint";
+  c.appendChild(box);
+  c.appendChild(el("p","sub","※ 사전 설문에 기입했던 것과 동일한 식별코드를 기입해 주십시오."));
+  f.appendChild(c);
+  setTimeout(()=>{ const k=ins.findIndex(x=>!x.value); (ins[k<0?5:k]).focus({preventScroll:true}); },60);
+  setTimeout(()=>$("#codehint").classList.toggle("show", state.code.length===6 && !codeOK(state.code)),0);
+  return f;
+}
+
+function partHead(p){
+  const h=el("div","parthead");
+  h.innerHTML="<div class='pk'>"+p.k+"</div><div><div class='ps'>Part "+p.k+(p.note?" · "+p.note:"")+"</div><div class='pt'>"+p.title+"</div></div>";
+  return h;
+}
+
+function nextUnanswered(after){
+  const list=[...document.querySelectorAll(".q[data-id]")];
+  const k=list.findIndex(q=>q.dataset.id===after);
+  return list.slice(k+1).find(q=>state.ans[q.dataset.id]==null);
+}
+function scrollToQ(q){
+  if(!q) return;
+  const r=q.getBoundingClientRect();
+  if(r.top < 90 || r.bottom > window.innerHeight-110) q.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function viewLikert(p){
+  const f=document.createDocumentFragment();
+  f.appendChild(partHead(p));
+  const g=el("div","card tight");
+  g.appendChild(el("p","sub","※ 각 문항을 읽고 자신의 생각과 가장 가까운 곳을 클릭해 주십시오."));
+  const sg=el("div","scaleguide");
+  LIKERT.forEach((t,i)=>sg.appendChild(el("div",null,"<div class='n'>"+NUM[i]+"</div><div class='l'>"+t+"</div>")));
+  g.appendChild(sg); f.appendChild(g);
+
+  p.items.forEach((t,i)=>{
+    const id=p.k+(i+1);
+    const q=el("div","q"+(state.ans[id]!=null?" done":"")); q.dataset.id=id;
+    q.appendChild(el("div","qt","<span class='qn'>"+id+"</span><span class='tx'>"+t+"</span>"));
+    const lk=el("div","lk"); lk.setAttribute("role","radiogroup"); lk.setAttribute("aria-label",id);
+    LIKERT.forEach((lab,v)=>{
+      const r=el("input"); r.type="radio"; r.name=id; r.id=id+"_"+(v+1); r.value=v+1;
+      r.checked = state.ans[id]===v+1;
+      const lb=el("label",null,"<span class='n'>"+NUM[v]+"</span><span class='l'>"+lab+"</span>"); lb.htmlFor=r.id;
+      r.onchange=()=>{ const first=state.ans[id]==null; state.ans[id]=v+1; save();
+        q.classList.add("done"); q.classList.remove("miss"); renderProgress(); renderNav();
+        if(first) setTimeout(()=>scrollToQ(nextUnanswered(id)),180); };
+      lk.appendChild(r); lk.appendChild(lb);
+    });
+    q.appendChild(lk); f.appendChild(q);
+  });
+  return f;
+}
+
+function viewChoice(p){
+  const f=document.createDocumentFragment();
+  f.appendChild(partHead(p));
+  f.appendChild(el("div","card tight","<p class='sub' style='margin:0'>※ "+p.guide+"</p>"));
+  p.items.forEach((it,i)=>{
+    const id=p.k+(i+1);
+    const q=el("div","q"+(state.ans[id]!=null?" done":"")); q.dataset.id=id;
+    q.appendChild(el("div","qt","<span class='qn'>"+id+"</span><span class='tx'>"+it.q+"</span>"));
+    const op=el("div","opts"); op.setAttribute("role","radiogroup");
+    it.o.concat(["모르겠다"]).forEach((t,v)=>{
+      const r=el("input"); r.type="radio"; r.name=id; r.id=id+"_"+(v+1); r.value=v+1;
+      r.checked = state.ans[id]===v+1;
+      const lb=el("label", v===4?"dk":null, "<span class='on'>"+(v+1)+"</span><span>"+t+"</span>"); lb.htmlFor=r.id;
+      r.onchange=()=>{ const first=state.ans[id]==null; state.ans[id]=v+1; save();
+        q.classList.add("done"); q.classList.remove("miss"); renderProgress(); renderNav();
+        if(first) setTimeout(()=>scrollToQ(nextUnanswered(id)),180); };
+      op.appendChild(r); op.appendChild(lb);
+    });
+    q.appendChild(op); f.appendChild(q);
+  });
+  return f;
+}
+
+function viewOpen(p){
+  const f=document.createDocumentFragment();
+  f.appendChild(partHead(p));
+  f.appendChild(el("div","card tight","<p class='sub' style='margin:0'>※ 자유롭게 적어 주십시오. 개방형 문항은 비워 두셔도 제출할 수 있습니다.</p>"));
+  p.items.forEach((t,i)=>{
+    const id=p.k+(i+1);
+    const q=el("div","q");
+    q.appendChild(el("div","qt","<span class='qn'>"+id+"</span><span class='tx'>"+t+"</span>"));
+    const ta=el("textarea"); ta.maxLength=2000; ta.value=state.ans[id]||"";
+    const cn=el("div","cnt",(ta.value.length)+" / 2000");
+    ta.oninput=()=>{ state.ans[id]=ta.value; cn.textContent=ta.value.length+" / 2000"; save(); };
+    q.appendChild(ta); q.appendChild(cn); f.appendChild(q);
+  });
+  return f;
+}
+
+function viewReview(){
+  const f=document.createDocumentFragment();
+  const c=el("div","card");
+  c.appendChild(el("h2",null,"응답 확인"));
+  const miss=TOTAL-answeredCount();
+  c.appendChild(el("p","lead", miss===0
+    ? "모든 문항에 응답하셨습니다. 아래 <b>응답 제출</b> 버튼을 눌러 주십시오."
+    : "아직 응답하지 않은 문항이 <b>"+miss+"개</b> 있습니다. 해당 파트를 눌러 응답을 마쳐 주십시오."));
+  c.appendChild(el("p","sub","식별코드 "+state.code));
+  const rv=el("div","rv");
+  PARTS.forEach((p,pi)=>{
+    let txt;
+    if(p.type==="open"){ const n=p.items.filter((_,i)=>(state.ans[p.k+(i+1)]||"").trim()).length; txt=n+"/"+p.items.length; }
+    else { const n=p.items.filter((_,i)=>state.ans[p.k+(i+1)]!=null).length; txt=n+"/"+p.items.length; }
+    const full = p.type==="open" || p.items.every((_,i)=>state.ans[p.k+(i+1)]!=null);
+    const b=el("button", full?null:"no", "<span>Part "+p.k+"</span><b>"+txt+"</b>");
+    b.onclick=()=>go(P0+pi);
+    rv.appendChild(b);
+  });
+  c.appendChild(rv);
+  f.appendChild(c);
+  return f;
+}
+
+function viewDone(){
+  const c=el("div","card");
+  c.innerHTML="<div class='donemark'>✓</div>"+
+    "<h1>제출이 완료되었습니다</h1>"+
+    "<p class='lead' style='margin-top:10px'><b>한 학기 동안 수고 많으셨습니다. 설문에 참여해 주셔서 감사합니다.</b></p>"+
+    "<p class='sub'>이 창은 닫으셔도 됩니다.</p>";
+  return c;
+}
+function viewDeclined(){
+  const c=el("div","card");
+  c.innerHTML="<h1>설문 참여에 동의하지 않으셨습니다</h1>"+
+    "<p class='lead' style='margin-top:10px'>응답은 수집되지 않았습니다. 이 창은 닫으셔도 됩니다.</p>";
+  const b=el("button","gh","처음 화면으로"); b.onclick=()=>{ state.agree=null; save(); render(); };
+  c.appendChild(b);
+  return c;
+}
+
+/* ═══════════════ 진행·이동 ═══════════════ */
+function renderProgress(){
+  const n=answeredCount();
+  $("#pdone").textContent=n; $("#ptotal").textContent=TOTAL;
+  $("#pfill").style.width = Math.round(100*n/TOTAL)+"%";
+  $("#pstep").textContent = STEPS[state.step];
+}
+
+function missingInStep(){
+  const p=PARTS[state.step-P0];
+  if(!p || p.type==="open") return [];
+  return p.items.map((_,i)=>p.k+(i+1)).filter(id=>state.ans[id]==null);
+}
+
+function canNext(){
+  if(state.step===0) return state.agree==="yes";
+  if(state.step===1) return codeOK(state.code);
+  return true;
+}
+
+function renderNav(){
+  const bar=$("#navbar"); bar.innerHTML="";
+  const hint=$("#navhint"); hint.textContent="";
+  if(state.step>0){
+    const b=el("button","gh","이전"); b.onclick=()=>go(state.step-1); bar.appendChild(b);
+  }
+  if(state.step===0 && state.agree==="no"){
+    const b=el("button","pri","확인"); b.onclick=()=>{ $("#app").innerHTML=""; $("#app").appendChild(viewDeclined());
+      bar.innerHTML=""; hint.textContent=""; }; bar.appendChild(b); return;
+  }
+  if(state.step<REVIEW){
+    const b=el("button","pri", state.step===0?"설문 시작":"다음"); b.id="btnNext";
+    b.disabled=!canNext();
+    b.onclick=()=>{
+      const miss=missingInStep();
+      if(miss.length){
+        document.querySelectorAll(".q").forEach(q=>q.classList.toggle("miss", miss.includes(q.dataset.id)));
+        const q=document.querySelector(".q.miss"); if(q) q.scrollIntoView({behavior:"smooth",block:"center"});
+        toast("응답하지 않은 문항이 "+miss.length+"개 있습니다");
+        return;
+      }
+      go(state.step+1);
+    };
+    bar.appendChild(b);
+    if(state.step===0 && state.agree==null) hint.textContent="동의 여부를 선택해 주십시오";
+    if(state.step===1 && !codeOK(state.code)) hint.textContent="6자리 식별코드를 입력해 주십시오";
+    if(state.step>=P0 && state.step<REVIEW) hint.textContent=(state.step-P0+1)+" / "+PARTS.length+" 파트";
+  } else {
+    const b=el("button","pri","응답 제출"); b.id="btnSend";
+    b.disabled = answeredCount()<TOTAL || state.sent;
+    b.onclick=submit; bar.appendChild(b);
+  }
+}
+
+function go(s){
+  clearTimeout(toastT); $("#toast").classList.remove("show");
+  state.step=Math.max(0,Math.min(REVIEW,s)); save(); render();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ═══════════════ 전송 ═══════════════ */
+function payload(){
+  const a={};
+  PARTS.forEach(p=>p.items.forEach((_,i)=>{ const id=p.k+(i+1); a[id]= state.ans[id]==null ? "" : state.ans[id]; }));
+  return { wave:WAVE, sid:state.sid, code:state.code, startedAt:state.startedAt,
+    submittedAt:new Date().toISOString(), userAgent:navigator.userAgent, answers:a };
+}
+
+async function submit(){
+  const btn=$("#btnSend");
+  if(ENDPOINT.indexOf("PASTE_YOUR")===0){ toast("전송 주소가 설정되지 않았습니다. 담당자에게 문의해 주십시오."); return; }
+  if(location.protocol==="file:"){ toast("파일로 직접 열면 전송이 차단됩니다. 웹 주소(https)로 접속해 주십시오."); return; }
+  btn.disabled=true; btn.innerHTML="<span class='spin'></span> 전송 중…";
+  const body=JSON.stringify(payload());
+  let ok=false, msg="";
+  try{
+    const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,redirect:"follow"});
+    const txt=await res.text();
+    try{ ok=!!JSON.parse(txt).ok; }catch(_){ ok=false; msg="서버 응답을 해석할 수 없습니다"; }
+  }catch(e){
+    // 응답을 읽을 수 없는 환경 — 전송만 시도 (같은 sid는 서버에서 중복 저장하지 않음)
+    try{ await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); ok=true; }
+    catch(e2){ ok=false; msg="네트워크 연결을 확인해 주십시오"; }
+  }
+  if(!ok){ btn.disabled=false; btn.textContent="다시 제출"; toast("전송에 실패했습니다. "+(msg||"잠시 후 다시 시도해 주십시오.")); return; }
+
+  state.sent=true;
+  try{ localStorage.removeItem(LSKEY); }catch(e){}
+  $("#app").innerHTML=""; $("#app").appendChild(viewDone());
+  document.querySelector(".nav").classList.add("hidden");
+  $("#pfill").style.width="100%"; $("#pstep").textContent="응답 완료";
+  $("#pcount").textContent="제출 완료";
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ═══════════════ 메인 ═══════════════ */
+function render(){
+  const app=$("#app"); app.innerHTML="";
+  const s=state.step;
+  if(s===0) app.appendChild(viewIntro());
+  else if(s===1) app.appendChild(viewCode());
+  else if(s===REVIEW) app.appendChild(viewReview());
+  else {
+    const p=PARTS[s-P0];
+    app.appendChild(p.type==="likert"?viewLikert(p): p.type==="choice"?viewChoice(p): viewOpen(p));
+  }
+  renderProgress(); renderNav();
+}
+
+(function init(){
+  if(location.protocol==="file:") $("#localwarn").classList.remove("hidden");
+  const resumed=load();
+  render();
+  if(resumed) setTimeout(()=>toast("이전에 작성하던 응답을 불러왔습니다"),400);
+})();
+</script>
+</body>
+</html>
